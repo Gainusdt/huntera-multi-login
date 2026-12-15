@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".HunteraApp"
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.HunteraMulti"
+        android:usesCleartextTraffic="false">
+
+        <!-- Launcher: shows the 4 account slots. Runs in the default (main) process. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          Four copies of the SAME ProfileActivity, each pinned to its own process
+          via android:process. A distinct process name is what lets each slot get
+          its own WebView data directory (cookies, localStorage, IndexedDB), so the
+          4 Huntera logins never touch each other and each one stays saved.
+        -->
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false"
+            android:process=":acc1"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:label="Huntera - Conta 1" />
+
+        <activity
+            android:name=".ProfileActivity2"
+            android:exported="false"
+            android:process=":acc2"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:label="Huntera - Conta 2" />
+
+        <activity
+            android:name=".ProfileActivity3"
+            android:exported="false"
+            android:process=":acc3"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:label="Huntera - Conta 3" />
+
+        <activity
+            android:name=".ProfileActivity4"
+            android:exported="false"
+            android:process=":acc4"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:label="Huntera - Conta 4" />
+
+    </application>
+</manifest>

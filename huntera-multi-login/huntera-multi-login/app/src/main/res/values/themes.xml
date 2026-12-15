@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.HunteraMulti" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#1B1F3B</item>
+        <item name="colorPrimaryVariant">#10132A</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+    </style>
+</resources>
